@@ -231,10 +231,18 @@ export class SaasConsoleComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    let premiereVue = true;
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       const views = { 'tableau-de-bord': 'dashboard', tarification: 'pricing', etablissements: 'schools',
         adhesions: 'adhesions', 'activations-comptes': 'account-activations', 'annees-scolaires': 'academic-years', 'factures-souscriptions': 'subscription-invoices', abonnements: 'subscription-history', tracabilite: 'activity-log' } as const;
-      this.activeView.set(views[params.get('vue') as keyof typeof views] ?? 'dashboard');
+      const precedente = this.activeView();
+      const vue = views[params.get('vue') as keyof typeof views] ?? 'dashboard';
+      this.activeView.set(vue);
+      // Le journal n'est chargé qu'à la demande : on le récupère dès que la
+      // navigation arrive sur la page Traçabilité (le premier affichage est
+      // couvert par chargerDonnees).
+      if (premiereVue) { premiereVue = false; return; }
+      if (vue === 'activity-log' && precedente !== vue && this.api.estConnecte()) this.chargerTracabilite(1);
     });
 
     if (!this.api.estConnecte()) {

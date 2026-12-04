@@ -611,9 +611,19 @@ export class InstituteConsoleComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    let premiereVue = true;
     this.route.paramMap.subscribe((params) => {
       const vue = params.get('vue');
-      if (vue) this.workspace.synchronizeFromUrl(`/institut/${vue}`);
+      if (!vue) return;
+      const precedente = this.activeView();
+      const view = this.workspace.synchronizeFromUrl(`/institut/${vue}`);
+      // Le menu latéral navigue par URL sans passer par setView : on charge
+      // donc ici le journal dès qu'on arrive sur la page Traçabilité. Le
+      // premier affichage est déjà couvert par chargerDonneesProtegees.
+      if (!premiereVue && view === 'activity-log' && precedente !== view && this.workspace.canAccessView(view)) {
+        this.chargerTracabiliteInstitut(1);
+      }
+      premiereVue = false;
     });
     const vueDemandee = this.route.snapshot.queryParamMap.get('vue');
     // Compatibilité des anciens liens /institut?vue=… : ils deviennent des

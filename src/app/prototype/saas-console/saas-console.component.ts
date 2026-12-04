@@ -187,7 +187,7 @@ export class SaasConsoleComponent implements OnInit {
     { def: 'actions', label: 'Actions', type: 'actionBtn', visible: true, sortable: false },
   ];
   readonly tracesColumns: ColumnDefinition[] = [
-    { def: 'survenu_at', label: 'Date', type: 'date', visible: true, sortable: true },
+    { def: 'survenu_at', label: 'Date', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm', visible: true, sortable: true },
     { def: 'institut', label: 'Institut', type: 'text', visible: true, sortable: true },
     { def: 'utilisateur', label: 'Utilisateur', type: 'text', visible: true, sortable: true },
     { def: 'module', label: 'Module', type: 'text', visible: true, sortable: true },

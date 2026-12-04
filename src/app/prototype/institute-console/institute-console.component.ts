@@ -461,7 +461,7 @@ export class InstituteConsoleComponent implements OnInit {
   /** Nombre maximal d'événements affichés dans le dossier (le plus récent d'abord). */
   readonly userActivityLimite = 100;
   readonly tracesInstitutColumns: ColumnDefinition[] = [
-    { def: 'survenu_at', label: 'Date', type: 'date', visible: true, sortable: true },
+    { def: 'survenu_at', label: 'Date', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm', visible: true, sortable: true },
     { def: 'utilisateur', label: 'Utilisateur', type: 'text', visible: true, sortable: true },
     { def: 'type_utilisateur', label: 'Type', type: 'text', visible: true, sortable: true },
     { def: 'module', label: 'Module', type: 'text', visible: true, sortable: true },

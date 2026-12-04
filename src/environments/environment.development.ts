@@ -17,3 +17,5 @@ export const environment = {
  * on performance if an error is thrown.
  */
 // import 'zone.js/plugins/zone-error';  // Included with Angular CLI.
+
+//scp -r dist/smart/* root@89.116.27.111:/var/www/e-scolarite-angular/

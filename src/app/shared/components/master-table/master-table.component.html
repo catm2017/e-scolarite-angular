@@ -117,7 +117,7 @@
               <span class="mobile-label">{{ column.label }}:</span>
               <mat-icon class="tbl-icon material-icons-outlined col-brown">event</mat-icon>
               <span class="truncate-text">
-                {{ row[column.def] | date: 'MM/dd/yyyy' }}
+                {{ row[column.def] | date: (column.dateFormat || 'MM/dd/yyyy') }}
               </span>
             </mat-cell>
           </ng-container>

@@ -60,6 +60,8 @@ export interface ColumnDefinition {
   sortable?: boolean;
   tooltip?: boolean;
   statusBadgeMap?: { [key: string]: string }; // For status column: maps status value to badge class
+  /** Format du pipe date pour les colonnes de type date (défaut : MM/dd/yyyy). */
+  dateFormat?: string;
 }
 
 @Component({
